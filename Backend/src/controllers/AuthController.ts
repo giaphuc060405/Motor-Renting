@@ -10,6 +10,12 @@ export async function login(req: Request, res: Response) {
                 message: 'Email and password are required'
             });
         }
+
+        const token = await AuthService.login(email, password);
+
+        return res.status(200).json({
+            token
+        });
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Login Failed';
         return res.status(401).json({
