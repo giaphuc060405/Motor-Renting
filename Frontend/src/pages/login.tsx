@@ -23,6 +23,19 @@ export default function Login() {
                         placeholder="nguyenvanan@motorrenting.com" className="w-full bg-amber-50 border border-stone-800
                         rounded-lg px-3 py-2 text-black placeholder:text-stone-500 focus:outline-none" />
                     </div>
+                    <div className="mb-4">
+                        <label className="block text-sm font-bold text-[#292929] mb-1.5">Password</label>
+                        <input type="password" name="password" required value={formData.password} onChange={handleInputChange}
+                        className="w-full bg-amber-50 border border-stone-800
+                        rounded-lg px-3 py-2 text-black placeholder:text-stone-500 focus:outline-none" />
+                    </div>
+                    <div className = "flex justify-center">
+                        <button type="submit" className="w-1/5 py-3 bg-[#1538ff]
+                            hover:bg-[#2c57ce] disabled:opacity-50 text-white font-medium rounded-lg cursor-pointer
+                            transition-colors text-center">
+                                Đăng nhập
+                        </button>
+                    </div>
                 </form>
             </main>
         </div>
