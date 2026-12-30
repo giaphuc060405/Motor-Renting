@@ -27,11 +27,13 @@ export async function login(email: string, password: string) {
         throw new Error('Invalid email or password');
     }
 
-   const token = jwt.sign(
-        { id: user.id, full_name: user.full_name, email: user.email },
+    const userData = { id: user.id, full_name: user.full_name, email: user.email };
+
+    const token = jwt.sign(
+        userData,
         jwtSecret,
         { expiresIn: (process.env.JWT_EXPIRE ?? "1d") as jwt.SignOptions["expiresIn"] }
     );
 
-    return token;
+    return { token, user: userData };
 }

@@ -11,10 +11,12 @@ export async function login(req: Request, res: Response) {
             });
         }
 
-        const token = await AuthService.login(email, password);
+        const result = await AuthService.login(email, password);
 
         return res.status(200).json({
-            token
+            message: 'Login successful',
+            token: result.token,
+            user: result.user
         });
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Login Failed';
